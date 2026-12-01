@@ -181,3 +181,21 @@ if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").mat
 // Quem abre o link de um veículo cai no site com os detalhes dele abertos.
 const veiculoDoLink = location.hash.match(/^#veiculo-(.+)$/);
 if (veiculoDoLink) document.querySelector(`.card [data-ver="${CSS.escape(veiculoDoLink[1])}"]`)?.click();
+
+// Garantia: copia a mensagem do veículo. Se o WhatsApp abrir vazio, o cliente cola.
+const avisoCopia = document.createElement("div");
+avisoCopia.className = "aviso-copia";
+avisoCopia.setAttribute("role", "status");
+let tempoAviso;
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("#veiculos a.btn-green, #detalhe a.btn-green");
+  if (!link || !navigator.clipboard) return;
+  const mensagem = new URL(link.href).searchParams.get("text");
+  navigator.clipboard.writeText(mensagem).then(() => {
+    // dentro da janela de detalhes, o aviso precisa ficar nela para aparecer por cima
+    (link.closest("dialog") || document.body).appendChild(avisoCopia);
+    avisoCopia.textContent = "Mensagem copiada. Se o WhatsApp abrir vazio, toque no campo de texto e escolha Colar.";
+    clearTimeout(tempoAviso);
+    tempoAviso = setTimeout(() => avisoCopia.remove(), 9000);
+  }).catch(() => {});
+});
