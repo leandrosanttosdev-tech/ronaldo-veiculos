@@ -17,7 +17,13 @@ const VEICULOS = [
   { marca: "Avelloz", modelo: "AZ1", versao: "Vermelha", tipo: "moto", foto: "avelloz-az1", combustivel: "Gasolina", cambio: "Semiautomático", km: "6.800", ano: "2024", de: 9990, por: 8990 },
 ];
 
-const linkWhats = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+// Endereço publicado do site. Troque se mudar de domínio.
+const SITE = "https://leandrosanttosdev-tech.github.io/ronaldo-veiculos/";
+const linkWhats = (texto) => `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(texto)}`;
+
+// Mensagem do veículo: o link no final faz o WhatsApp mostrar a foto na prévia.
+const mensagemVeiculo = (v) =>
+  [`Olá! Tenho interesse neste veículo:`, `*${v.marca} ${v.modelo}*`, v.versao, "", `${SITE}v/${v.foto}.html`].join("\n");
 const reais = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
 function blocoPreco({ de, por }) {
@@ -53,7 +59,7 @@ const cabecalho = (v) => `
   <p class="version">${v.versao}</p>`;
 
 const botaoWhats = (v) => `<a class="btn btn-green" target="_blank" rel="noopener"
-  href="${linkWhats(`Olá! Tenho interesse no ${v.marca} ${v.modelo} que vi no site.`)}">Fale conosco</a>`;
+  href="${linkWhats(mensagemVeiculo(v))}">Fale conosco</a>`;
 
 const normalizar = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
@@ -171,3 +177,7 @@ if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").mat
   });
 }
 
+
+// Quem abre o link de um veículo cai no site com os detalhes dele abertos.
+const veiculoDoLink = location.hash.match(/^#veiculo-(.+)$/);
+if (veiculoDoLink) document.querySelector(`.card [data-ver="${CSS.escape(veiculoDoLink[1])}"]`)?.click();
