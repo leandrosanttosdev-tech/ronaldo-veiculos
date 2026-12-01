@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ronaldo Veículos | Carros e motos - Compra, Venda, Troca e Financia</title>
+  <meta name="description" content="Ronaldo Veículos: carros e motos seminovos. Compra, venda, troca e financiamento. Fale conosco pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@1,900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">Compra · Venda · Troca · Financia</div>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <a href="#inicio" class="brand" aria-label="Ronaldo Veículos"><b>Ronaldo</b><i>Veículos</i></a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav">
+        <a href="#estoque">Estoque</a>
+        <a href="#vender">Venda seu Veículo</a>
+        <a href="#vender">Financiamento</a>
+        <a href="#quem-somos">Quem Somos</a>
+        <a href="#contato">Contato</a>
+        <a data-whats href="#" class="phone">(79) 9933-8676</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner" id="inicio">
+      <!-- Foto ilustrativa: Samuel Hagger / Unsplash (unsplash.com/photos/k9hGDUpJ98I) -->
+      <h1 class="so-leitor">Ronaldo Veículos - Carros e motos: compra, venda, troca e financia</h1>
+      <img class="banner-foto" src="img/hero.jpg" alt="" aria-hidden="true">
+    </section>
+
+    <section id="estoque">
+      <div class="container">
+        <div class="busca" id="filtros">
+          <h2>Qual veículo você está buscando?</h2>
+          <div class="busca-linha">
+            <form id="form-busca" role="search">
+              <input type="search" id="texto-busca" placeholder="Digite a marca ou modelo desejado" aria-label="Marca ou modelo">
+              <button aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+            </form>
+            <button class="btn btn-linha" data-filter="todos">Ver todo nosso estoque</button>
+          </div>
+          <div class="marcas">
+            <button data-filter="carro"><img src="img/marcas/carros.svg" alt=""><span>Carros</span></button>
+            <button data-filter="moto"><img src="img/marcas/motos.svg" alt=""><span>Motos</span></button>
+            <button data-filter="Chevrolet"><img src="img/marcas/chevrolet.svg" alt=""><span>Chevrolet</span></button>
+            <button data-filter="Fiat"><img src="img/marcas/fiat.svg" alt=""><span>Fiat</span></button>
+            <button data-filter="Hyundai"><img src="img/marcas/hyundai.svg" alt=""><span>Hyundai</span></button>
+            <button data-filter="Volkswagen"><img src="img/marcas/volkswagen.svg" alt=""><span>Volkswagen</span></button>
+            <button data-filter="Honda"><img src="img/marcas/honda.svg" alt=""><span>Honda</span></button>
+            <button data-filter="Avelloz"><img src="img/marcas/avelloz.svg" alt=""><span>Avelloz</span></button>
+          </div>
+        </div>
+
+        <h3 class="subtitle">Últimas novidades</h3>
+        <div class="grid" id="veiculos"></div>
+        <p class="vazio" id="vazio" hidden>Nenhum veículo encontrado. Fale conosco pelo WhatsApp, podemos ajudar a encontrar.</p>
+        <p class="disclaimer">Valores e dados dos veículos ilustrativos. Consulte as informações reais pelo WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="chamadas" id="vender">
+      <div class="container">
+        <div>
+          <h2>Quer vender ou trocar seu veículo?</h2>
+          <p>Fale com a Ronaldo Veículos e receba uma avaliação para negociar com mais segurança.</p>
+          <button class="btn btn-pill" data-abrir="form-avaliar">Avalie seu veículo</button>
+        </div>
+        <div>
+          <h2>Dê o primeiro passo para a sua conquista</h2>
+          <p>Conte o que você procura e o valor de entrada, e fazemos a simulação do financiamento.</p>
+          <button class="btn btn-pill" data-abrir="form-financiar">Simular financiamento</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="quem" id="quem-somos">
+      <div class="container">
+        <img src="img/loja.jpg" alt="Fachada da loja Ronaldo Veículos" loading="lazy">
+        <div>
+          <h3 class="subtitle">Quem somos</h3>
+          <p>A Ronaldo Veículos trabalha com carros e motos: compramos, vendemos, trocamos e financiamos.</p>
+          <p>Venha até a loja conhecer o estoque de perto, ou chame no WhatsApp para tirar dúvidas e receber mais fotos.</p>
+          <a data-whats href="#" class="btn btn-escuro">Fale conosco</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contato">
+    <div class="container columns">
+      <div>
+        <h4>Contato</h4>
+        <p><a data-whats href="#"><strong>(79) 9933-8676</strong></a></p>
+        <a data-whats href="#" class="btn btn-escuro">Fale conosco</a>
+      </div>
+      <div>
+        <h4>Mapa do site</h4>
+        <p><a href="#quem-somos">Quem Somos</a></p>
+        <p><a href="#estoque">Estoque</a></p>
+        <p><a href="#vender">Venda seu Veículo</a></p>
+        <p><a href="#vender">Financiamento</a></p>
+      </div>
+      <div>
+        <h4>Onde estamos</h4>
+        <!-- Complete com rua, bairro, cidade, horário de funcionamento e o mapa do Google -->
+        <p>Loja nº 92</p>
+        <p>Consulte endereço e horário pelo WhatsApp.</p>
+      </div>
+    </div>
+    <p class="copy">© <span id="ano"></span> Ronaldo Veículos</p>
+  </footer>
+
+  <a data-whats href="#" class="float" aria-label="WhatsApp da loja">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.100c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.3-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.900 2.900 0 0 0-.9 2.200c0 1.300 1 2.600 1.100 2.800.1.200 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>
+  </a>
+
+  <dialog id="detalhe" aria-label="Detalhes do veículo">
+    <button class="close" aria-label="Fechar">✕</button>
+    <div class="detail"></div>
+  </dialog>
+
+  <dialog id="form-avaliar" class="modal-form" aria-label="Avaliar veículo">
+    <button class="close" aria-label="Fechar">✕</button>
+    <form class="form" data-assunto="Quero avaliar meu veículo">
+      <h3>Avalie seu veículo</h3>
+      <input name="Nome" placeholder="Seu nome" aria-label="Seu nome" required>
+      <input name="Veículo" placeholder="Marca e modelo" aria-label="Marca e modelo" required>
+      <input name="Ano" placeholder="Ano" aria-label="Ano" inputmode="numeric">
+      <input name="Km" placeholder="Km rodados" aria-label="Km rodados" inputmode="numeric">
+      <button class="btn btn-green">Enviar pelo WhatsApp</button>
+    </form>
+  </dialog>
+
+  <dialog id="form-financiar" class="modal-form" aria-label="Simular financiamento">
+    <button class="close" aria-label="Fechar">✕</button>
+    <form class="form" data-assunto="Quero simular um financiamento">
+      <h3>Simular financiamento</h3>
+      <input name="Nome" placeholder="Seu nome" aria-label="Seu nome" required>
+      <input name="Veículo desejado" placeholder="Veículo desejado" aria-label="Veículo desejado" required>
+      <input name="Entrada" placeholder="Valor de entrada (R$)" aria-label="Valor de entrada" inputmode="numeric">
+      <button class="btn btn-green">Enviar pelo WhatsApp</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

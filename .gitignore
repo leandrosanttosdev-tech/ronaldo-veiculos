@@ -1,0 +1,10 @@
+# originais e rascunhos ficam apenas no computador
+*.jpeg
+logo.pdf
+versao-anterior/
+# imagens que o site não usa mais
+img/carro-hero.svg
+img/logo-hero.png
+img/logo-menu.png
+img/logo.png
+img/marcas/todos.svg
