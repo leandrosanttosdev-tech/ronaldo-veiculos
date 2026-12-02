@@ -236,3 +236,202 @@ dialog::backdrop { background: rgba(0,0,0,.75); }
 .banner picture { display: block; width: 100%; height: 100%; }
 .banner .banner-foto { object-position: center; transform-origin: center; }
 @media (max-width: 800px) { .banner .banner-foto { aspect-ratio: 1200 / 950; height: auto; } }
+
+/* ===== Redesenho: paleta preto, vermelho e dourado; verde só no WhatsApp ===== */
+:root { --red: #e62a19; --gold: #f2c33c; --ink: #0d0d0f; --verde: #0f7a3a; }
+.btn-green { background: var(--verde); }
+.btn-vermelho { background: var(--red); color: #fff; }
+.btn-vermelho:hover { background: #c81f10; }
+.zap { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.header :focus-visible, .banner :focus-visible, .chamadas :focus-visible { outline-color: var(--gold); }
+
+/* topo */
+.banner { position: relative; display: flex; align-items: center; height: auto; min-height: clamp(480px, 44vw, 640px); padding: 0; background: #17181b; color: #fff; overflow: hidden; }
+.banner picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.banner .banner-foto { width: 100%; height: 100%; object-fit: cover; object-position: right center; transform-origin: right center; }
+.banner::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8,8,10,.94) 0%, rgba(8,8,10,.78) 34%, rgba(8,8,10,0) 58%); }
+.banner-texto { position: relative; z-index: 1; width: min(1216px, 92%); margin: 0 auto; }
+.banner-texto > * { max-width: 500px; }
+.kicker { display: flex; align-items: center; gap: 12px; color: var(--gold); font: 700 .8rem Roboto, sans-serif; letter-spacing: .3em; text-transform: uppercase; }
+.kicker::before { content: ""; width: 38px; height: 2px; background: var(--gold); }
+.banner h1 { margin: 14px 0; font: 400 clamp(2.5rem, 4.8vw, 4.4rem)/1.04 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.banner h1 span { color: var(--red); }
+.sub { font-size: 1.1rem; color: #e4e4e6; }
+.banner .actions { justify-content: flex-start; margin-top: 28px; padding: 0; }
+
+.diferenciais { background: var(--ink); color: #fff; border-bottom: 3px solid var(--red); }
+.diferenciais ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); }
+.diferenciais li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: center; padding: 22px 18px; }
+.diferenciais li + li { border-left: 1px solid #26272b; }
+.diferenciais svg { grid-row: span 2; width: 38px; height: 38px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.diferenciais strong { font: 400 1.35rem/1.1 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+.diferenciais span { font-size: .8rem; line-height: 1.35; color: #b9bbc2; }
+
+/* títulos na fonte da marca */
+.busca h2, .subtitle, .chamadas h2 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
+.busca h2 { font-size: 1.7rem; }
+.subtitle { font-size: 2.3rem; }
+.chamadas h2 { font-size: 2.4rem; }
+
+/* cartões mais limpos */
+.card-actions { gap: 4px; }
+.ver-mais { background: none; border: 0; padding: 8px; cursor: pointer; color: #555; font: 500 .8rem Roboto, sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+.ver-mais:hover { color: var(--red); }
+.badge { background: var(--red); }
+.specs small { color: #5f6672; }
+.disclaimer { color: #5f6672; }
+
+/* chamadas em fundo escuro, com o dourado da logo */
+.chamadas { background: var(--ink); color: #fff; }
+.chamadas .container > div + div { border-left-color: #2c2d31; }
+.chamadas p { color: #cfd0d5; }
+.btn-pill { color: var(--gold); border-color: var(--gold); }
+.btn-pill:hover { background: var(--gold); color: #111; }
+.btn-linha { border-color: var(--ink); }
+.btn-linha:hover { background: var(--ink); }
+.marcas button.active { border-color: var(--red); box-shadow: inset 0 -3px 0 var(--red); }
+
+@media (max-width: 1000px) { .diferenciais ul { grid-template-columns: 1fr 1fr; } .diferenciais li:nth-child(3) { border-left: 0; } .diferenciais li:nth-child(n+3) { border-top: 1px solid #26272b; } }
+@media (max-width: 800px) {
+  .banner { flex-direction: column; align-items: stretch; min-height: 0; background: var(--ink); }
+  .banner picture { position: relative; height: auto; }
+  .banner .banner-foto { height: auto; aspect-ratio: 1200 / 950; object-position: center; transform-origin: center; }
+  .banner::after { display: none; }
+  .banner-texto { padding: 26px 0 36px; text-align: center; }
+  .banner-texto > * { max-width: none; }
+  .kicker { justify-content: center; }
+  .kicker::before { display: none; }
+  .banner .actions { justify-content: center; }
+  .subtitle { font-size: 1.9rem; }
+  .chamadas h2 { font-size: 2rem; }
+}
+@media (max-width: 520px) { .diferenciais li { grid-template-columns: 34px 1fr; padding: 16px 8px; } .diferenciais svg { width: 30px; height: 30px; } .diferenciais strong { font-size: 1.1rem; } }
+.marcas button img[src$="carros.svg"], .marcas button img[src$="motos.svg"] { width: 64px; height: 38px; }
+
+/* seis marcas: Carros e Motos saíram dos quadros */
+.marcas { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 1100px) { .marcas { grid-template-columns: repeat(3, 1fr); } }
+
+/* abas de texto: Todos · Carros · Motos */
+.abas { display: inline-flex; gap: 4px; margin-top: 22px; padding: 4px; background: #eceef2; border-radius: 40px; }
+.abas button { border: 0; background: none; padding: 10px 26px; border-radius: 30px; cursor: pointer; font: 700 .82rem Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #3b4252; transition: background .2s, color .2s; }
+.abas button:hover { color: var(--ink); }
+.abas button.active { background: var(--ink); color: #fff; }
+.abas + .marcas { margin-top: 16px; }
+@media (max-width: 520px) { .abas { display: flex; } .abas button { flex: 1; padding: 11px 8px; } }
+
+/* ===== Restante da página ===== */
+.anima [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.anima [data-reveal].visto { opacity: 1; transform: none; }
+.anima .passos li:nth-child(2) { transition-delay: .12s; }
+.anima .passos li:nth-child(3) { transition-delay: .24s; }
+
+/* como comprar */
+.passos { padding: 70px 0 80px; background: #fff; }
+.passos .subtitle { margin-top: 0; text-align: center; }
+.passos .subtitle::after { margin-left: auto; margin-right: auto; }
+.passos ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; }
+.passos ol::before { content: ""; position: absolute; left: 16%; right: 16%; top: 33px; height: 2px; background: repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 20px); }
+.passos li { position: relative; text-align: center; padding: 0 12px; }
+.num { position: relative; display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 50%; background: var(--ink); color: var(--gold); font: 400 2rem Anton, Impact, sans-serif; box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--gold); }
+.passos h4 { font: 400 1.5rem Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 6px; }
+.passos p { color: #4b5160; max-width: 300px; margin: 0 auto; }
+
+/* chamadas */
+.chamadas { padding: 80px 0; }
+.chamadas .container > div { transition-property: opacity, transform; }
+.chamadas p { max-width: 460px; margin-left: auto; margin-right: auto; }
+
+/* quem somos */
+.quem { padding: 80px 0; }
+.quem figure { position: relative; margin: 0 0 14px 14px; }
+.quem figure::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 3px solid var(--gold); border-radius: 10px; z-index: 0; }
+.quem figure img { position: relative; z-index: 1; height: 460px; border-radius: 10px; box-shadow: 0 20px 44px rgba(0,0,0,.18); }
+.quem figcaption { position: absolute; z-index: 2; left: 18px; bottom: 18px; background: var(--ink); color: var(--gold); border-radius: 4px; padding: 7px 14px; font: 400 1.15rem Anton, Impact, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+.checks { list-style: none; margin: 18px 0 8px; display: grid; gap: 10px; }
+.checks li { position: relative; padding-left: 32px; font-weight: 700; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.quem .actions { margin-top: 24px; }
+
+/* rodapé */
+.footer { background: var(--ink); color: #b9bbc2; border-top: 4px solid var(--red); padding-top: 64px; }
+.footer h4 { color: var(--gold); font: 400 1.25rem Anton, Impact, sans-serif; letter-spacing: .06em; }
+.footer a:hover { color: #fff; }
+.footer p strong { color: #fff; font-size: 1.15rem; }
+.brand-rodape { align-items: flex-start; margin-bottom: 10px; }
+.brand-rodape b { font-size: 2.6rem; }
+.brand-rodape i { font-size: 1.05rem; }
+.lema { font-size: .82rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 16px !important; }
+.copy { background: #050506; color: #8d9099; margin-top: 52px; }
+
+/* WhatsApp no celular: botão redondo pequeno, que não cobre o conteúdo */
+@media (max-width: 800px) {
+  .float { width: 52px; height: 52px; right: 14px; bottom: 14px; opacity: .94; }
+  .float svg { width: 26px; height: 26px; }
+  .passos ol { grid-template-columns: 1fr; gap: 34px; }
+  .passos ol::before { display: none; }
+  .quem figure img { height: 320px; }
+  .quem .actions { justify-content: flex-start; }
+}
+
+/* janelas de formulário */
+.form h3 { font: 400 1.7rem Anton, Impact, sans-serif; letter-spacing: .03em; }
+.form input:focus { outline: 3px solid var(--gold); border-color: var(--ink); }
+.form .btn { padding: 16px; }
+.quem, .passos, .chamadas, .footer { overflow-x: clip; }
+@media (max-width: 800px) { .quem figure { margin: 0 14px 14px 0; } .quem figure::before { inset: 12px -12px -12px 12px; } }
+
+/* ===== Hero no celular: tudo na primeira tela ===== */
+.acoes-mobile { display: none; }
+@media (max-width: 800px) {
+  .topbar { display: none; }
+  .header .container { min-height: 66px; }
+  .banner { background: #0d0d0f; }
+  .banner picture { position: relative; height: auto; }
+  .banner picture::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48%; background: linear-gradient(to top, #0d0d0f 6%, rgba(13,13,15,0)); pointer-events: none; }
+  .banner .banner-foto { aspect-ratio: 1200 / 950; }
+  .banner-texto { margin-top: -58px; padding: 0 18px 26px; width: auto; text-align: center; }
+  .kicker { display: none; }
+  .banner h1 { margin: 0 0 8px; font-size: clamp(2rem, 9.2vw, 2.7rem); line-height: 1.04; }
+  .sub { font-size: .98rem; line-height: 1.45; color: #d6d7dc; margin: 0 auto; max-width: 340px; }
+  .acoes-desktop { display: none; }
+  .acoes-mobile { display: flex; gap: 10px; margin-top: 20px; padding: 0; }
+  .acoes-mobile .btn { flex: 1; padding: 15px 10px; font-size: .9rem; }
+}
+
+/* ===== Topo no computador: busca e botão principal ===== */
+.busca-hero { display: flex; margin-top: 24px; max-width: 480px; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.busca-hero input { flex: 1; min-width: 0; border: 0; padding: 16px 18px; font: 400 1rem Roboto, sans-serif; background: #fff; color: #111; }
+.busca-hero input::placeholder { color: #6b7280; }
+.busca-hero button { border: 0; padding: 0 26px; background: var(--red); color: #fff; font: 700 .9rem Roboto, sans-serif; text-transform: uppercase; letter-spacing: .05em; cursor: pointer; transition: background .2s; }
+.busca-hero button:hover { background: #c81f10; }
+.busca-hero input:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.banner .acoes-desktop { margin-top: 18px; }
+.btn-grande { padding: 16px 30px; font-size: .95rem; }
+.btn-fantasma { background: rgba(255,255,255,.08); color: #fff; border: 2px solid rgba(255,255,255,.55); padding: 14px 26px; }
+.btn-fantasma:hover { background: #fff; color: #111; }
+@media (max-width: 800px) { .busca-hero { display: none; } }
+
+/* ===== Nome da loja: logotipo mais elegante ===== */
+.brand { display: inline-flex; flex-direction: column; align-items: center; gap: 5px; line-height: 1; }
+.brand b { font: 400 2.1rem/1 Anton, Impact, sans-serif; letter-spacing: .14em; text-indent: .14em; text-transform: uppercase; transform: none; color: var(--red); text-shadow: 0 1px 0 rgba(255,255,255,.08); }
+.brand i { display: flex; align-items: center; gap: 9px; font: 600 .62rem/1 Montserrat, sans-serif; font-style: normal; letter-spacing: .56em; text-indent: .56em; text-transform: uppercase; color: var(--gold); }
+.brand i::before, .brand i::after { content: ""; width: 20px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.brand i::after { transform: scaleX(-1); }
+.brand-rodape { align-items: flex-start; }
+.brand-rodape b { font-size: 2.6rem; text-indent: 0; }
+.brand-rodape i { text-indent: 0; font-size: .72rem; }
+.brand-rodape i::before { display: none; }
+@media (max-width: 800px) { .brand b { font-size: 1.65rem; letter-spacing: .12em; text-indent: .12em; } .brand i { font-size: .5rem; gap: 6px; letter-spacing: .5em; text-indent: .5em; } .brand i::before, .brand i::after { width: 12px; } .brand-rodape b { font-size: 2.3rem; } }
+.lema { letter-spacing: .1em; white-space: nowrap; font-size: .76rem; }
+
+/* rodapé: mesmo logotipo do menu, maior */
+.brand-rodape { align-items: center; gap: 7px; margin-bottom: 14px; }
+.brand-rodape b { font-size: 3rem; letter-spacing: .14em; text-indent: .14em; }
+.brand-rodape i { font-size: .74rem; letter-spacing: .56em; text-indent: .56em; gap: 11px; }
+.brand-rodape i::before { display: block; }
+.brand-rodape i::before, .brand-rodape i::after { width: 26px; }
+.footer .columns > div:first-child { text-align: left; }
+.footer .lema { text-align: left; }
+@media (max-width: 800px) { .brand-rodape b { font-size: 2.5rem; } .footer .columns > div:first-child { text-align: center; } .footer .brand-rodape { display: flex; } .footer .lema, .footer .btn { text-align: center; } }

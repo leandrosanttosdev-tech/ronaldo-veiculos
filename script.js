@@ -33,7 +33,6 @@ function blocoPreco({ de, por }) {
     <div class="price">
       <span class="old">De <s>${reais(de)}</s></span>
       <span class="now">por <strong>${reais(por)}</strong></span>
-      <span class="save">Economize ${reais(de - por)}</span>
     </div>`;
 }
 
@@ -63,11 +62,12 @@ const botaoWhats = (v) => `<a class="btn btn-green" target="_blank" rel="noopene
 
 const normalizar = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-function mostrarVeiculos(filtro, busca = "") {
+function mostrarVeiculos(filtro = {}, busca = "") {
+  const { tipo = "todos", marca = null } = filtro;
   const termos = normalizar(busca).split(/\s+/).filter(Boolean);
   const lista = VEICULOS.filter((v) => {
     const texto = normalizar(`${v.marca} ${v.modelo} ${v.versao}`);
-    return (filtro === "todos" || v.tipo === filtro || v.marca === filtro) && termos.every((t) => texto.includes(t));
+    return (tipo === "todos" || v.tipo === tipo) && (!marca || v.marca === marca) && termos.every((t) => texto.includes(t));
   });
   document.getElementById("vazio").hidden = lista.length > 0;
   document.getElementById("veiculos").innerHTML = lista.map((v) => `
@@ -81,8 +81,8 @@ function mostrarVeiculos(filtro, busca = "") {
         ${ficha(v)}
         ${blocoPreco(v)}
         <div class="card-actions">
-          <button class="btn btn-outline" data-ver="${v.foto}">Ver mais</button>
           ${botaoWhats(v)}
+          <button class="ver-mais" data-ver="${v.foto}">Ver mais detalhes</button>
         </div>
       </div>
     </article>`).join("");
@@ -104,21 +104,31 @@ detalhe.addEventListener("click", (e) => {
 });
 
 const campoBusca = document.getElementById("texto-busca");
-const marcarFiltro = (botao) =>
-  document.querySelectorAll("#filtros .marcas button").forEach((b) => b.classList.toggle("active", b === botao));
+const estado = { tipo: "todos", marca: null };
+
+// Abas (Todos/Carros/Motos) e marcas funcionam juntas, e a busca por texto também.
+function aplicarFiltros() {
+  document.querySelectorAll("#filtros .abas button").forEach((b) => {
+    const ativo = b.dataset.tipo === estado.tipo;
+    b.classList.toggle("active", ativo);
+    b.setAttribute("aria-selected", ativo);
+  });
+  document.querySelectorAll("#filtros .marcas button").forEach((b) => b.classList.toggle("active", b.dataset.filter === estado.marca));
+  mostrarVeiculos(estado, campoBusca.value);
+}
 
 document.getElementById("filtros").addEventListener("click", (e) => {
-  const botao = e.target.closest("[data-filter]");
-  if (!botao) return;
-  campoBusca.value = "";
-  marcarFiltro(botao);
-  mostrarVeiculos(botao.dataset.filter);
+  const aba = e.target.closest("[data-tipo]");
+  const marca = e.target.closest(".marcas [data-filter]");
+  const todos = e.target.closest(".btn-linha");
+  if (aba) estado.tipo = aba.dataset.tipo;
+  else if (marca) estado.marca = estado.marca === marca.dataset.filter ? null : marca.dataset.filter;
+  else if (todos) { estado.tipo = "todos"; estado.marca = null; campoBusca.value = ""; }
+  else return;
+  aplicarFiltros();
 });
 
-const buscar = () => {
-  marcarFiltro(null);
-  mostrarVeiculos("todos", campoBusca.value);
-};
+const buscar = aplicarFiltros;
 campoBusca.addEventListener("input", buscar);
 document.getElementById("form-busca").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -198,4 +208,25 @@ document.addEventListener("click", (e) => {
     clearTimeout(tempoAviso);
     tempoAviso = setTimeout(() => avisoCopia.remove(), 9000);
   }).catch(() => {});
+});
+
+// Seções aparecem suavemente ao rolar (sem animação para quem prefere menos movimento).
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("anima");
+  const olho = new IntersectionObserver((itens) => itens.forEach((i) => {
+    if (i.isIntersecting) { i.target.classList.add("visto"); olho.unobserve(i.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll("[data-reveal]").forEach((el) => olho.observe(el));
+}
+
+// Botões "Ver carros" e "Ver motos" do topo: escolhem a aba e descem até o estoque.
+document.querySelectorAll("[data-ir-tipo]").forEach((a) =>
+  a.addEventListener("click", () => document.querySelector(`#filtros [data-tipo="${a.dataset.irTipo}"]`)?.click()));
+
+// Busca do topo: leva o texto para a busca do estoque e desce até os resultados.
+document.querySelector(".busca-hero")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  campoBusca.value = document.getElementById("busca-topo").value;
+  campoBusca.dispatchEvent(new Event("input"));
+  document.getElementById("estoque").scrollIntoView({ behavior: "smooth" });
 });

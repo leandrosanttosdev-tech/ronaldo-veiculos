@@ -1,7 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40">
-  <path fill="#e62a19" d="M3 29v-8c0-2 1.5-3.500 4-4l8-1.500 7-8c1.200-1.300 2.800-2 4.600-2H40c2 0 3.600.7 5 2.200l7 7.800 6 1.5c2.500.7 4 2.500 4 5v7c0 1-.8 2-2 2H5c-1.200 0-2-1-2-2z"/>
-  <path fill="#fff" d="M20 16l5.500-6.300c.5-.5 1-.7 1.700-.7H32v7zM35 9h5c.8 0 1.500.3 2 .9l5.500 6.100H35z"/>
-  <path fill="#f2c33c" d="M57 21h4.500v4H58z"/>
-  <g fill="#151515" stroke="#fff" stroke-width="1.5"><circle cx="17" cy="31" r="7.500"/><circle cx="48" cy="31" r="7.500"/></g>
-  <g fill="#cfcfcf"><circle cx="17" cy="31" r="3"/><circle cx="48" cy="31" r="3"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 56">
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a45"/><stop offset=".55" stop-color="#e62a19"/><stop offset="1" stop-color="#a81409"/></linearGradient>
+    <linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe8ff"/><stop offset="1" stop-color="#5d86b3"/></linearGradient>
+  </defs>
+  <ellipse cx="48" cy="49.500" rx="40" ry="3" fill="#000" opacity=".16"/>
+  <!-- carroceria -->
+  <path fill="url(#c)" d="M5 40c0-3 .6-6 2.600-7.600l7.400-2.200 8.500-11.200C25 17 27.200 16 30 16h25c3 0 5.200 1 7.200 3.200L71 30l15 2.600c2.800.6 4.600 2.800 4.600 5.800V41c0 1.400-1 2.400-2.400 2.400H7.400C6 43.400 5 42.400 5 41z"/>
+  <!-- vidros -->
+  <path fill="url(#v)" d="M24 29.500l6.200-9.300c.8-1 1.800-1.500 3-1.500H39v10.800zM43 18.700h12.500c1.200 0 2.200.5 3 1.400l6.500 9.400H43z"/>
+  <!-- detalhes -->
+  <path fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.200" stroke-linecap="round" d="M12 35.500c20-2 50-2 74 1.500"/>
+  <rect x="41" y="31.500" width="6" height="1.800" rx=".9" fill="#7a0d05"/>
+  <path fill="#ffe27a" d="M85.800 33.400l4.200.9c.4.1.6.4.6.8l-.1 2.400-5.300-1z"/>
+  <path fill="#fff" d="M5 35.200l3.600-.6v4.200L5 39.200z" opacity=".9"/>
+  <path fill="#7a0d05" d="M7 41h82v2.400H7z"/>
+  <!-- rodas -->
+  <g>
+    <circle cx="24" cy="42.500" r="9" fill="#17181b"/><circle cx="24" cy="42.500" r="5.200" fill="#c9ced6"/><circle cx="24" cy="42.500" r="1.800" fill="#3a3f48"/>
+    <path stroke="#8a919c" stroke-width="1.300" d="M24 37.600v9.800M19.100 42.500h9.800"/>
+    <circle cx="71" cy="42.500" r="9" fill="#17181b"/><circle cx="71" cy="42.500" r="5.200" fill="#c9ced6"/><circle cx="71" cy="42.500" r="1.800" fill="#3a3f48"/>
+    <path stroke="#8a919c" stroke-width="1.300" d="M71 37.600v9.800M66.100 42.500h9.800"/>
+  </g>
 </svg>
